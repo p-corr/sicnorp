@@ -448,7 +448,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="eu.noshit.dialer.activities.SplashActivity .Grey_black"
+            android:name="eu.noshit.dialer.activities.SplashActivity.Grey_black"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_grey_black"
@@ -460,5 +460,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>
+
     </application>
 </manifest>
