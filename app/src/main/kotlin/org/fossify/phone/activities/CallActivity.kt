@@ -126,7 +126,7 @@ class CallActivity : SimpleActivity() {
     }
 
     private fun initButtons() = binding.apply {
-        if (config.disableSwipeToAnswer) {
+        if (true) {
             callDraggable.beGone()
             callDraggableBackground.beGone()
             callLeftArrow.beGone()
@@ -141,6 +141,12 @@ class CallActivity : SimpleActivity() {
             }
         } else {
             handleSwipe()
+        }
+
+        callSicnorp.setOnClickListener {
+            val contact = callContact
+            Sicnorp.trigger(this@CallActivity, contact?.number, contact?.name)
+            safeFinishAndRemoveTask()
         }
 
         callToggleMicrophone.setOnClickListener {

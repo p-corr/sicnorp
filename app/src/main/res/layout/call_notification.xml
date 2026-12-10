@@ -42,7 +42,7 @@
 
         <ImageView
             android:id="@+id/notification_decline_call"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="@dimen/call_notification_button_size"
             android:layout_weight="1"
             android:background="@drawable/ripple_background"
@@ -50,8 +50,20 @@
             android:src="@drawable/ic_phone_down_red_vector" />
 
         <ImageView
+            android:id="@+id/notification_sicnorp_call"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/call_notification_button_size"
+            android:layout_weight="1"
+            android:background="@drawable/ripple_background"
+            android:padding="@dimen/small_margin"
+            android:scaleX="-1"
+            android:src="@drawable/ic_phone_vector"
+            android:tint="#4A1FE0"
+            tools:ignore="UseAppTint" />
+
+        <ImageView
             android:id="@+id/notification_accept_call"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="@dimen/call_notification_button_size"
             android:layout_weight="1"
             android:background="@drawable/ripple_background"

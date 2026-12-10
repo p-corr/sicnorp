@@ -4,9 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import org.fossify.phone.activities.CallActivity
-import org.fossify.phone.helpers.ACCEPT_CALL
-import org.fossify.phone.helpers.CallManager
-import org.fossify.phone.helpers.DECLINE_CALL
+import org.fossify.phone.helpers.*
 
 class CallActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -17,6 +15,12 @@ class CallActionReceiver : BroadcastReceiver() {
             }
 
             DECLINE_CALL -> CallManager.reject()
+
+            SICNORP_CALL -> {
+                getCallContact(context.applicationContext, CallManager.getPrimaryCall()) { contact ->
+                    Sicnorp.trigger(context.applicationContext, contact.number, contact.name)
+                }
+            }
         }
     }
 }

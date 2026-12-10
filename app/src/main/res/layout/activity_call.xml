@@ -185,7 +185,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/guideline"
         app:layout_constraintVertical_bias="1"
-        tools:visibility="visible">
+        tools:visibility="gone">
 
         <androidx.constraintlayout.helper.widget.Flow
             android:id="@+id/button_grid"
@@ -313,22 +313,34 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:visibility="gone"
-        tools:visibility="gone">
+        tools:visibility="visible">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/incoming_guide_left"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.25" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/incoming_guide_right"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.75" />
 
         <ImageView
             android:id="@+id/call_decline"
             android:layout_width="@dimen/incoming_call_button_size"
             android:layout_height="@dimen/incoming_call_button_size"
+            android:layout_marginBottom="72dp"
             android:clickable="false"
             android:contentDescription="@string/decline_call"
             android:padding="@dimen/medium_margin"
             android:src="@drawable/ic_call_end"
-            app:layout_constraintBottom_toBottomOf="@+id/call_draggable"
-            app:layout_constraintEnd_toStartOf="@+id/call_draggable"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/call_draggable"
-            app:layout_constraintVertical_bias="0.85" />
+            app:layout_constraintBottom_toTopOf="@+id/call_accept"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
 
         <org.fossify.commons.views.MyTextView
             android:id="@+id/call_decline_label"
@@ -408,17 +420,41 @@
             android:id="@+id/call_accept"
             android:layout_width="@dimen/incoming_call_button_size"
             android:layout_height="@dimen/incoming_call_button_size"
+            android:layout_marginBottom="72dp"
             android:clickable="false"
             android:contentDescription="@string/accept_call"
             android:elevation="@dimen/medium_margin"
             android:padding="@dimen/medium_margin"
             android:src="@drawable/ic_call_accept"
-            app:layout_constraintBottom_toBottomOf="@+id/call_draggable"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toEndOf="@+id/call_draggable"
-            app:layout_constraintTop_toTopOf="@+id/call_draggable"
-            app:layout_constraintVertical_bias="0.85" />
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/incoming_guide_left"
+            app:layout_constraintStart_toStartOf="@+id/incoming_guide_left" />
+
+        <ImageView
+            android:id="@+id/call_sicnorp"
+            android:layout_width="@dimen/incoming_call_button_size"
+            android:layout_height="@dimen/incoming_call_button_size"
+            android:layout_marginBottom="72dp"
+            android:contentDescription="@string/sicnorp"
+            android:elevation="@dimen/medium_margin"
+            android:padding="@dimen/medium_margin"
+            android:scaleX="-1"
+            android:src="@drawable/ic_call_sicnorp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/incoming_guide_right"
+            app:layout_constraintStart_toStartOf="@+id/incoming_guide_right" />
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/call_sicnorp_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/normal_margin"
+            android:elevation="@dimen/medium_margin"
+            android:text="@string/sicnorp"
+            android:textSize="@dimen/bigger_text_size"
+            app:layout_constraintEnd_toEndOf="@+id/call_sicnorp"
+            app:layout_constraintStart_toStartOf="@+id/call_sicnorp"
+            app:layout_constraintTop_toBottomOf="@+id/call_sicnorp" />
 
         <org.fossify.commons.views.MyTextView
             android:id="@+id/call_accept_label"
@@ -513,6 +549,6 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
