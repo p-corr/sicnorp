@@ -11,6 +11,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: build-main
+  cancel-in-progress: false
+
 jobs:
   sync:
     if: github.event_name != 'push'
@@ -24,6 +28,7 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
+          git config merge.ours.driver true
           git remote add upstream https://github.com/FossifyOrg/Phone.git
           git fetch upstream
           git merge upstream/main --no-edit
@@ -31,14 +36,22 @@ jobs:
 
   build:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.SYNC_TOKEN }}
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
+      - name: Versionsnummer erhöhen
+        run: |
+          CODE=$(grep '^VERSION_CODE=' gradle.properties | cut -d= -f2)
+          NEW=$((CODE + 1))
+          sed -i "s/^VERSION_CODE=.*/VERSION_CODE=$NEW/" gradle.properties
+          sed -i "s/^VERSION_NAME=.*/VERSION_NAME=$NEW/" gradle.properties
+          echo "NEW=$NEW" >> "$GITHUB_ENV"
       - name: Keystore vorbereiten
         run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > $RUNNER_TEMP/sicnorp.jks
       - name: Bauen und signieren
@@ -55,4 +68,10 @@ jobs:
           APK=$(find app/build/outputs/apk/foss/release -name '*.apk' | head -1)
           cp "$APK" sicnorp-dialer.apk
           gh release create "v$(date +%Y.%m.%d)-${{ github.run_number }}" sicnorp-dialer.apk \
-            --title "Noshit Dialer ${{ github.run_number }}" --notes "Automatischer Build"
+            --title "Noshit Dialer $NEW" --notes "Automatischer Build, Version $NEW"
+      - name: Bump-Commit zurück nach main
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git commit -am "Bump version to $NEW [skip ci]"
+          git push origin HEAD:main
