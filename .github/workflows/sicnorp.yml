@@ -67,8 +67,9 @@ jobs:
         run: |
           APK=$(find app/build/outputs/apk/foss/release -name '*.apk' | head -1)
           cp "$APK" sicnorp-dialer.apk
-          gh release create "v$(date +%Y.%m.%d)-${{ github.run_number }}" sicnorp-dialer.apk \
+          gh release create "v$NEW" sicnorp-dialer.apk \
             --title "Noshit Dialer $NEW" --notes "Automatischer Build, Version $NEW"
+
       - name: Bump-Commit zurück nach main
         run: |
           git config user.name "github-actions"
