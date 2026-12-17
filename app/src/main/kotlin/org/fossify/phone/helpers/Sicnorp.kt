@@ -6,7 +6,7 @@ import android.content.Intent
 import android.telecom.TelecomManager
 
 object Sicnorp {
-    const val ACTION = "eu.noshit.dialer.ACTION_SICNORP"
+    const val ACTION = "org.fossify.phone.noshit.ACTION_SICNORP"
     private const val AUTOMATE_PACKAGE = "com.llamalab.automate"
 
     @SuppressLint("MissingPermission")
