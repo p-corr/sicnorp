@@ -2,6 +2,9 @@ package org.fossify.phone.extensions
 
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.net.Uri
+import org.fossify.commons.extensions.launchActivityIntent
+import org.fossify.commons.helpers.PERMISSION_CALL_PHONE
 import android.telecom.PhoneAccount
 import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
@@ -12,7 +15,6 @@ import org.fossify.commons.dialogs.PermissionRequiredDialog
 import org.fossify.commons.extensions.canUseFullScreenIntent
 import org.fossify.commons.extensions.initiateCall
 import org.fossify.commons.extensions.isDefaultDialer
-import org.fossify.commons.extensions.launchCallIntent
 import org.fossify.commons.extensions.openFullScreenIntentSettings
 import org.fossify.commons.extensions.openNotificationSettings
 import org.fossify.commons.extensions.telecomManager
@@ -33,10 +35,10 @@ fun SimpleActivity.startCallIntent(
             phoneNumber = recipient,
             forceSimSelector = forceSimSelector
         ) { handle ->
-            launchCallIntent(recipient, handle)
+            launchOwnCallIntent(recipient, handle)
         }
     } else {
-        launchCallIntent(recipient, null)
+        launchOwnCallIntent(recipient, null)
     }
 }
 
@@ -60,10 +62,10 @@ fun SimpleActivity.startCallWithConfirmationCheck(contact: Contact) {
             activity = this,
             callee = contact.getNameToDisplay()
         ) {
-            initiateCall(contact) { launchCallIntent(it) }
+            initiateCall(contact) { launchOwnCallIntent(it) }
         }
     } else {
-        initiateCall(contact) { launchCallIntent(it) }
+        initiateCall(contact) { launchOwnCallIntent(it) }
     }
 }
 
@@ -76,7 +78,7 @@ fun BaseSimpleActivity.callContactWithSim(
         val handle = getAvailableSIMCardLabels()
             .sortedBy { it.id }
             .getOrNull(wantedSimIndex)?.handle
-        launchCallIntent(recipient, handle)
+        launchOwnCallIntent(recipient, handle)
     }
 }
 
@@ -168,5 +170,22 @@ fun SimpleActivity.handleFullScreenNotificationsPermission(callback: (granted: B
                 }
             )
         }
+    }
+}
+
+fun BaseSimpleActivity.launchOwnCallIntent(
+    recipient: String,
+    handle: PhoneAccountHandle? = null
+) {
+    handlePermission(PERMISSION_CALL_PHONE) { granted ->
+        val action = if (granted) Intent.ACTION_CALL else Intent.ACTION_DIAL
+        val intent = Intent(action, Uri.fromParts("tel", recipient, null))
+        if (handle != null) {
+            intent.putExtra(TelecomManager.EXTRA_PHONE_ACCOUNT_HANDLE, handle)
+        }
+        if (granted && isDefaultDialer()) {
+            intent.setClass(this, DialerActivity::class.java)
+        }
+        launchActivityIntent(intent)
     }
 }
